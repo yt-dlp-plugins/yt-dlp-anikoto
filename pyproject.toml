@@ -1,18 +1,13 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [project]
 name = "yt-dlp-anikoto"
-dynamic = ["version"]
+version = "0.0.4"
 requires-python = ">=3.11"
 readme = "README.md"
 description = "yt-dlp extractor for anikoto.cz"
 authors = [{ name = "Asep5K" }, { email = "Asep5K@proton.me" }]
 keywords = ["yt-dlp", "yt-dlp-plugins"]
 
-classifiers = [
-    "Development Status :: 4 - Beta",
+classifiers = [ "Development Status :: 4 - Beta",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
@@ -30,10 +25,6 @@ dependencies = [
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]
 
-[tool.hatch.version]
-path = "yt_dlp_plugins/extractor/anikoto/__init__.py"
-pattern = "__version__ = '(?P<version>[^']+)'"
-
 [project.urls]
 Homepage = "https://github.com/yt-dlp-plugins/yt-dlp-anikoto"
 Repository = "https://github.com/yt-dlp-plugins/yt-dlp-anikoto.git"
@@ -42,17 +33,14 @@ Tracker = "https://github.com/yt-dlp-plugins/yt-dlp-anikoto/issues"
 [project.optional-dependencies]
 static-analysis = ["ruff>=0.15.0"]
 
-[tool.hatch.envs.hatch-static-analysis]
-detached = true
-features = ["static-analysis"]
-dependencies = []              # override hatch ruff version
-config-path = "pyproject.toml"
+[build-system]
+requires = ["uv_build>=0.13.4,<0.14"]
+build-backend = "uv_build"
 
-[tool.hatch.envs.hatch-static-analysis.scripts]
-format-check = "ruff format --check {args:.}"
-format-fix = "ruff format {args:.}"
-lint-check = "ruff check {args:.}"
-lint-fix = "ruff check --fix {args:.}"
+[tool.uv.build-backend]
+module-root = ""
+module-name = "yt_dlp_plugins"
+namespace = true
 
 [tool.ruff]
 line-length = 120
@@ -61,6 +49,7 @@ line-length = 120
 ignore = [
 "RUF012"
 ]
+
 [tool.ruff.format]
 quote-style = "single"
 
@@ -70,14 +59,3 @@ multiline-quotes = "single"
 docstring-quotes = "double"
 avoid-escape = false
 
-[tool.hatch.build.targets.wheel]
-packages = ["yt_dlp_plugins"]
-
-[tool.hatch.build.targets.sdist]
-only-include = ["/yt_dlp_plugins", "/LICENSE", "/README.md", "/pyproject.toml"]
-
-[tool.pyright]
-venvPath = "."
-venv = ".venv"
-typeCheckingMode = "off"
-pythonVersion = "3.11"
