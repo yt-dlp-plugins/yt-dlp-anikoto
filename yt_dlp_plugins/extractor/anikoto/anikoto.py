@@ -28,10 +28,10 @@ class AnikotoIE(AnikotoBaseIE):
             self.raise_no_formats(f'No playable streams found for Episode {episode}', expected=True)
 
         return {
+            **info,
             'id': jeson['ep_id'],
             'title': title,
             'episode': int(episode),
-            **info,
         }
 
 

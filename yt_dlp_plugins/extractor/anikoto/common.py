@@ -61,8 +61,10 @@ class AnikotoBaseIE(InfoExtractor):
                     headers=self._HEADERS,
                 )
                 url = response['result']['url']
-                return self._downloader.extract_info(url, download=False, process=False)
-            except Exception:
+                if not (result := self._downloader.extract_info(url, download=False, process=False)):
+                    continue
+                return result
+            except Exception:  # noqa
                 continue
         return {}
 
