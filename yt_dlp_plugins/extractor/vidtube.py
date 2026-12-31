@@ -1,3 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+#  Copyright (C) 2026  Asep5K
+#
+
 from yt_dlp.extractor.common import InfoExtractor
 
 

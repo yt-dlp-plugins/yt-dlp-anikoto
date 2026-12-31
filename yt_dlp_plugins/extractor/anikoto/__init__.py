@@ -1,3 +1,8 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+#  Copyright (C) 2026  Asep5K
+#
+
 __version__ = '0.0.3'
 from .anikoto import AnikotoIE, AnikotoTvIE
 
